@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>🎙️ Voice Assistant</h1>
+    <p class="subtitle">Speak or type a command</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <button id="micBtn" class="mic-btn" title="Hold or click to speak">
+        <span class="mic-icon">🎤</span>
+        <span class="mic-label">Start Listening</span>
+      </button>
+      <div id="status" class="status">Idle</div>
+    </section>
+
+    <section class="input-row">
+      <input id="textInput" type="text"
+             placeholder="Type a command (e.g. 'what time is it')" />
+      <button id="sendBtn">Send</button>
+    </section>
+
+    <section class="chat" id="chat"></section>
+
+    <section class="panel" id="emailPanel" hidden>
+      <h3>Send Email</h3>
+      <input id="emailTo" placeholder="Recipient email" />
+      <input id="emailSubject" placeholder="Subject" />
+      <textarea id="emailBody" placeholder="Body" rows="4"></textarea>
+      <button id="emailSend">Send Email</button>
+      <button id="emailCancel" class="secondary">Cancel</button>
+    </section>
+
+    <section class="panel">
+      <h3>Smart Devices</h3>
+      <div id="devices" class="devices"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Recent Commands</h3>
+      <ul id="logs" class="logs"></ul>
+      <button id="clearLogs" class="secondary">Clear Logs</button>
+    </section>
+
+    <section class="panel hints">
+      <h3>Try saying</h3>
+      <ul>
+        <li>"Hello"</li>
+        <li>"What time is it?"</li>
+        <li>"What's today's date?"</li>
+        <li>"Search for python tutorials"</li>
+        <li>"Open YouTube"</li>
+        <li>"What's the weather in Paris?"</li>
+        <li>"Turn on the lights"</li>
+        <li>"Send an email"</li>
+        <li>"Goodbye"</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/speech.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello", "hi", "hey", "hiya", "good morning",
+        "good afternoon", "good evening", "howdy", "hey there"
+      ],
+      "responses": [
+        "Hello! How can I help you today?",
+        "Hi there! What can I do for you?",
+        "Hey! I'm listening."
+      ]
+    },
+    {
+      "tag": "time",
+      "patterns": [
+        "what time is it", "tell me the time", "current time",
+        "what's the time", "time please", "what is the time now"
+      ],
+      "responses": ["__TIME__"]
+    },
+    {
+      "tag": "date",
+      "patterns": [
+        "what is the date", "what's today's date", "tell me the date",
+        "what day is it", "today's date", "what is today"
+      ],
+      "responses": ["__DATE__"]
+    },
+    {
+      "tag": "search",
+      "patterns": [
+        "search for", "search", "look up", "google",
+        "find information about", "what is"
+      ],
+      "responses": ["__SEARCH__"]
+    },
+    {
+      "tag": "open_site",
+      "patterns": [
+        "open youtube", "open google", "open gmail", "open github",
+        "open wikipedia", "open maps", "open stack overflow"
+      ],
+      "responses": ["__OPEN_SITE__"]
+    },
+    {
+      "tag": "weather",
+      "patterns": [
+        "weather", "what's the weather", "temperature",
+        "forecast", "how hot is it", "how cold is it",
+        "weather in"
+      ],
+      "responses": ["__WEATHER__"]
+    },
+    {
+      "tag": "email",
+      "patterns": [
+        "send email", "send an email", "email to", "write email",
+        "mail to"
+      ],
+      "responses": ["__EMAIL__"]
+    },
+    {
+      "tag": "smarthome",
+      "patterns": [
+        "turn on the lights", "turn off the lights",
+        "lights on", "lights off", "turn on the fan",
+        "turn off the fan", "set thermostat"
+      ],
+      "responses": ["__SMARTHOME__"]
+    },
+    {
+      "tag": "exit",
+      "patterns": [
+        "exit", "quit", "stop", "goodbye", "bye", "shut down"
+      ],
+      "responses": ["Goodbye! Have a nice day."]
+    },
+    {
+      "tag": "help",
+      "patterns": ["help", "what can you do", "commands", "options"],
+      "responses": [
+        "You can ask me: the time, the date, the weather, to search the web, to open YouTube/Gmail/GitHub, to send an email, or to control smart devices."
+      ]
+    }
+  ]
+}

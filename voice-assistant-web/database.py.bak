@@ -1,0 +1,37 @@
+import json
+import os
+import threading
+from datetime import datetime
+
+_lock = threading.Lock()
+
+class CommandLog:
+    def __init__(self, path):
+        self.path = path
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if not os.path.exists(path):
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump([], f)
+
+    def read(self):
+        with _lock:
+            with open(self.path, "r", encoding="utf-8") as f:
+                return json.load(f)
+
+    def log(self, user_text, intent, response):
+        with _lock:
+            with open(self.path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            data.append({
+                "timestamp": datetime.utcnow().isoformat() + "Z",
+                "user": user_text,
+                "intent": intent,
+                "response": response,
+            })
+            with open(self.path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2)
+
+    def clear(self):
+        with _lock:
+            with open(self.path, "w", encoding="utf-8") as f:
+                json.dump([], f)

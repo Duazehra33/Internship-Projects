@@ -1,0 +1,15 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    OWM_API_KEY = os.getenv("OWM_API_KEY", "")
+    SMTP_USER = os.getenv("SMTP_USER", "")
+    SMTP_PASS = os.getenv("SMTP_PASS", "")
+    SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    SMTP_PORT = int(os.getenv("SMTP_PORT", "465"))
+    DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+    LOG_FILE = os.path.join(DATA_DIR, "command_logs.json")
+    INTENTS_FILE = os.path.join(DATA_DIR, "intents.json")
+    DEVICES_FILE = os.path.join(DATA_DIR, "smart_devices.json")

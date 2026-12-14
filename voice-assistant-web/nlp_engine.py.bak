@@ -1,0 +1,44 @@
+import json
+import re
+
+try:
+    import nltk
+    from nltk.stem import WordNetLemmatizer
+    for pkg in ("wordnet", "omw-1.4", "punkt"):
+        try:
+            nltk.data.find(f"tokenizers/{pkg}" if pkg == "punkt" else f"corpora/{pkg}")
+        except LookupError:
+            nltk.download(pkg, quiet=True)
+    _LEMM = WordNetLemmatizer()
+    _NLTK_OK = True
+except Exception:
+    _NLTK_OK = False
+
+_WORD_RE = re.compile(r"[a-z0-9']+")
+
+def _tokens(text):
+    words = _WORD_RE.findall(text.lower())
+    return [_LEMM.lemmatize(w) for w in words] if _NLTK_OK else words
+
+class IntentClassifier:
+    def __init__(self, intents_file):
+        with open(intents_file, "r", encoding="utf-8") as f:
+            self.intents = json.load(f)["intents"]
+
+    def classify(self, text):
+        if not text or not text.strip():
+            return "unknown", "Sorry, I didn't catch that.", 0.0
+        user_tokens = set(_tokens(text))
+        best_tag, best_intent, best_score = "unknown", None, 0.0
+        for intent in self.intents:
+            for pattern in intent["patterns"]:
+                pat = set(_tokens(pattern))
+                if not pat:
+                    continue
+                score = len(user_tokens & pat) / len(pat)
+                if score > best_score:
+                    best_score, best_tag, best_intent = score, intent["tag"], intent
+        if best_score < 0.5:
+            return "unknown", ("I'm not sure how to help with that. Try asking about the time, "
+                               "date, weather, web search, or smart devices."), best_score
+        return best_tag, best_intent["responses"][0], best_score

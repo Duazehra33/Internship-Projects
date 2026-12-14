@@ -1,0 +1,28 @@
+{
+  "devices": [
+    {
+      "id": "living_room_light",
+      "name": "Living Room Light",
+      "type": "light",
+      "state": "off"
+    },
+    {
+      "id": "bedroom_light",
+      "name": "Bedroom Light",
+      "type": "light",
+      "state": "off"
+    },
+    {
+      "id": "kitchen_fan",
+      "name": "Kitchen Fan",
+      "type": "fan",
+      "state": "on"
+    },
+    {
+      "id": "thermostat",
+      "name": "Thermostat",
+      "type": "thermostat",
+      "state": "23"
+    }
+  ]
+}
