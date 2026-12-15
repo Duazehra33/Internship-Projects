@@ -1,0 +1,86 @@
+
+# ==============================
+# Python Cache Files
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# Virtual Environments
+# ==============================
+venv/
+env/
+.venv/
+ENV/
+
+# ==============================
+# Environment Variables & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==============================
+# IDE & Editor Files
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Operating System Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Python Build & Distribution
+# ==============================
+*.egg
+*.egg-info/
+dist/
+build/
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Testing & Coverage
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.bak
+*.temp
+
+# ==============================
+# Audio Recordings & Temporary Audio
+# ==============================
+recordings/
+temp_audio/
+*.wav
+*.mp3
+*.ogg
+*.flac
+
+# ==============================
+# Cache Files
+# ==============================
+.cache/
